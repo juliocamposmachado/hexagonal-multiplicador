@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplicador Hexagonal — Teoria e Engenharia | Julio Cesar Campos Machado</title>
+<meta name="description" content="A teoria do multiplicador hexagonal de tensão: anel de fontes combinadas por diodos + bomba de carga Dickson/Cockcroft-Walton. O que funciona, onde para, e as aplicações no Bocal Sem Fio e na colheita piezoelétrica.">
+<style>
+:root{--bg:#0e1420;--card:#16203a;--line:#2a3a5c;--txt:#e8eef7;--mut:#9fb4d8;--acc:#e8b33d;--grn:#7dff9a;--blu:#57c7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+header{padding:56px 20px 30px;text-align:center;background:radial-gradient(ellipse at 50% -20%,#1d2c4d,#0e1420 70%)}
+h1{font-size:2.1rem;margin:.2em 0;color:var(--acc)}h2{color:var(--acc);margin-top:1.6em}h3{color:var(--blu)}
+.sub{color:var(--mut);max-width:720px;margin:0 auto}
+main{max-width:880px;margin:0 auto;padding:10px 20px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:#1d2c4d;color:var(--acc)}
+.num{color:var(--grn);font-weight:700}.warn{color:#ff9d7d}
+code{background:#0a0f1a;padding:2px 7px;border-radius:6px;color:var(--blu)}
+footer{text-align:center;color:var(--mut);padding:30px 20px;border-top:1px solid var(--line)}
+a{color:var(--blu)}
+.hero-num{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.hero-num div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 20px;min-width:150px}
+.hero-num b{display:block;font-size:1.5rem;color:var(--grn)}
+</style>
+</head>
+<body>
+<header>
+<h1>⬡ Multiplicador Hexagonal</h1>
+<p class="sub">A teoria do anel de fontes combinadas por diodos com bomba de carga
+Dickson/Cockcroft–Walton — o que ela faz de verdade, onde ela para, e onde ela
+trabalha nos projetos de <b>Julio Cesar Campos Machado</b> · Like Look Solutions.</p>
+<div class="hero-num">
+<div><b>1,0 V → 5,7 V</b>partida a frio do bocal a 2 m</div>
+<div><b>3 estágios</b>ponto ótimo sob carga de lâmpada</div>
+<div><b>6 bobinas</b>anel hexagonal sem ponto morto</div>
+<div><b>1932</b>o circuito clássico por trás</div>
+</div>
+</header>
+<main>
+
+<h2>A ideia original</h2>
+<div class="card">
+<img src="imagens/diagrama-original.png" alt="Diagrama original do multiplicador hexagonal">
+<p>O conceito nasceu no <b>Power Profiler</b> do inventor: uma célula hexagonal com
+múltiplas entradas V₁ ao redor de um nó central V₀, capacitores e diodos empurrando
+carga estágio a estágio. A intuição central — <b>combinar várias fontes fracas num
+único nó</b> — é a parte que a engenharia confirma. O número final original
+(17 kV a partir de 5 V em 3 estágios) foi revisto pelo próprio inventor:
+o circuito funciona, o número é que estava exagerado. Esta página mostra a
+versão corrigida e medida.</p>
+</div>
+
+<h2>Como funciona</h2>
+<div class="card">
+<p>Um multiplicador Cockcroft–Walton/Dickson é uma <b>bomba de carga</b>: a cada
+ciclo da entrada AC, os diodos transferem pacotes de carga de capacitor em
+capacitor, e a tensão de saída sobe aproximadamente <code>2 × Vpico</code> por
+estágio. É o circuito que alimentou os tubos de TV antigos, flashes fotográficos
+e chips modernos de colheita de energia.</p>
+<p>A saída real sob carga segue:</p>
+<p><code>Vout = 2N·Vpico − 2N·Vdiodo − (I / f·C) · (2N³/3 + N²/2 − N/6)</code></p>
+<p>O ganho cresce linear com o número de estágios N, mas a queda sob carga cresce
+com <b>N³</b>. Por isso existe um estágio de pico — depois dele, cada estágio novo
+derruba a saída.</p>
+</div>
+
+<h2>Onde o Dickson para</h2>
+<div class="card">
+<table>
+<tr><th>Caso</th><th>Estágio de pico</th><th>Vout no pico</th></tr>
+<tr><td>Bocal a 2 m, lâmpada 0,75 A (6,78 MHz)</td><td class="num">3</td><td>4,2 V</td></tr>
+<tr><td>Bocal a 1 m, lâmpada 0,75 A</td><td class="num">7</td><td>55 V (útil: 2–3)</td></tr>
+<tr><td>Pilha-antena, carga 10 mA</td><td class="num">27</td><td>40 V</td></tr>
+<tr><td>Piezo 60 Hz, carga 1 mA</td><td class="num">3</td><td>6,5 V</td></tr>
+<tr><td>Piezo 60 Hz, só carregando capacitor</td><td class="num">10</td><td>22 V</td></tr>
+</table>
+<p><b>Regra:</b> carga pesada para em 3 estágios; carga leve pode ir a dezenas.
+Os outros freios são a queda dos diodos (0,6 V por estágio com Schottky), a
+velocidade dos diodos em MHz, a tensão nominal do capacitor de saída e, nos kV,
+a corona do ar.</p>
+</div>
+
+<h2>A prova: simulação do circuito</h2>
+<div class="card">
+<img src="imagens/simulacao-dickson-bocal.png" alt="Simulação do multiplicador de 3 estágios no bocal">
+<p>Simulação nodal ciclo a ciclo do multiplicador de 3 estágios no receptor do
+Bocal Sem Fio a 2 m do transmissor (entrada de apenas 1,41 V de pico a
+6,78 MHz): <span class="num">5,77 V</span> sem carga, <span class="num">5,70 V</span>
+com a pilha-antena e <span class="num">3,92 V</span> mesmo com carga pesada —
+contra 0,8 V de uma ponte retificadora comum. É isso que acorda o bocal longe
+do painel.</p>
+</div>
+
+<h2>O anel hexagonal</h2>
+<div class="card">
+<img src="imagens/desenho-anel-hexagonal.png" alt="Anel hexagonal de bobinas do bocal receptor v2">
+<p>A contribuição do arranjo hexagonal: <b>seis bobinas pequenas ao redor da
+rosca E27</b>, cada uma com seu diodo para o nó comum. Bobinas em ângulos
+diferentes acoplam conforme a posição do bocal; o diodo por bobina impede que
+uma bobina mal acoplada descarregue as outras. O receptor funciona pendurado,
+deitado ou inclinado — sem ponto morto. É diversidade espacial, o mesmo truque
+das antenas de celular, aplicado à energia.</p>
+</div>
+
+<h2>Onde a teoria trabalha</h2>
+<div class="card">
+<h3>🔌 Bocal Sem Fio (receptor v2)</h3>
+<p>Anel hexagonal + Dickson de 2–3 estágios como <b>partida a frio</b>: o bocal
+acorda a 2 m do painel transmissor e a retificação síncrona assume os watts.
+Na pilha-antena, o multiplicador entrega o trilho de 1,5/3 V a partir de menos
+de 1 V induzido.</p>
+<h3>🔋 Colheita piezoelétrica</h3>
+<p>Piezo fraco entrega menos de 2 V — insuficiente para o LED. O multiplicador
+eleva para 3–5 V e carrega o capacitor de armazenamento. Combinar vários
+piezos por diodos (as entradas V₁ do anel) soma a carga de pontos diferentes
+da caixa do subwoofer, onde a vibração de 60 Hz e 160 Hz é mais forte.</p>
+<h3>📻 Experimento do som</h3>
+<p>Na bancada do quarto, o grave sustentado de 60 Hz rendeu 37,5 µW no painel
+captador e o capacitor simulado acendeu o LED em ~4 minutos — o multiplicador
+é a peça que transforma essa tensão baixa em tensão útil.</p>
+</div>
+
+<h2>O que a teoria não faz</h2>
+<div class="card">
+<p class="warn"><b>Multiplicador não cria energia.</b> Ele troca corrente por
+tensão: com 5 W disponíveis, 12 V entrega 417 mA e 17 kV entregaria 0,29 mA.
+Lâmpada pede corrente, não tensão — por isso o ponto ótimo é 2–3 estágios, e
+17 kV dentro de uma rosca manuseável seria risco sem benefício. Carregar um
+celular só com som continua inviável: a física medida no quarto rende
+microwatts, e o celular pede watts. O que o hexagonal faz — e faz bem — é
+levantar tensão fraca até o nível útil e somar fontes fracas sem que uma
+atrapalhe a outra.</p>
+</div>
+
+<h2>É inovação?</h2>
+<div class="card">
+<p>O circuito multiplicador é conhecido desde 1932 e a combinação de fontes por
+diodos também. O que se reivindica como novo é o <b>arranjo</b>: anel hexagonal
+de bobinas combinadas por diodos ao redor de uma rosca E27 receptora de energia
+ressonante, com multiplicador de partida a frio integrado — melhoria funcional
+de tolerância a posição e de partida a distância, enquadrável como modelo de
+utilidade, a confirmar por busca de anterioridade antes do depósito.</p>
+</div>
+
+</main>
+<footer>
+<p><b>Julio Cesar Campos Machado</b> · Like Look Solutions<br>
+Teoria do Multiplicador Hexagonal — engenharia honesta, números medidos.<br>
+Projetos irmãos: <a href="https://juliocamposmachado.github.io/bocal-sem-fio/">Bocal Sem Fio</a> ·
+<a href="https://juliocamposmachado.github.io/like-look-solutions/">Like Look Solutions</a></p>
+</footer>
+</body>
+</html>
